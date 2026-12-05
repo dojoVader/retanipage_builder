@@ -1,0 +1,18 @@
+{
+  "builder/Builder": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "builder/Canvas": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "builder/Fields": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "builder/LeftPanel": {
+    "eject": "risky",
+    "wrap": "risky"
+  }
+}

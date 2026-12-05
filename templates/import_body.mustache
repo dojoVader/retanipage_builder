@@ -1,0 +1,44 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/import_body
+
+    Body of the import dialog.
+
+    Example context (json):
+    {"templateurl": "#"}
+}}
+<div class="rpb-import" data-region="import">
+    <p class="rpb-muted">{{#str}} importintro, local_retanipage_builder {{/str}}</p>
+    <div class="rpb-dropzone" data-region="dropzone">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"></path></svg>
+        <strong data-region="filename">{{#str}} nofilechosen, local_retanipage_builder {{/str}}</strong>
+        <span class="rpb-muted">{{#str}} dragfilehere, local_retanipage_builder {{/str}}</span>
+        <button type="button" class="rpb-btn rpb-btn-primary" data-action="choosefile">{{#str}} choosefile, local_retanipage_builder {{/str}}</button>
+        <input type="file" class="d-none" accept=".json,.csv,application/json,text/csv" data-region="fileinput" tabindex="-1" aria-label="{{#str}} choosefile, local_retanipage_builder {{/str}}">
+    </div>
+    <div class="rpb-alert d-none" role="alert" data-region="error"></div>
+    <div class="rpb-import-plan d-none" data-region="plan">
+        <span role="status" class="rpb-strong" data-region="summary"></span>
+        <span class="rpb-muted">{{#str}} ifslugexists, local_retanipage_builder {{/str}}</span>
+        <div class="rpb-seg rpb-self-start" role="group" aria-label="{{#str}} duplicatehandling, local_retanipage_builder {{/str}}">
+            <button type="button" data-action="mode" data-value="skip" aria-pressed="true">{{#str}} skipthem, local_retanipage_builder {{/str}}</button>
+            <button type="button" data-action="mode" data-value="keep" aria-pressed="false">{{#str}} keepboth, local_retanipage_builder {{/str}}</button>
+        </div>
+    </div>
+    <a href="{{templateurl}}" class="rpb-link">{{#str}} downloadtemplate, local_retanipage_builder {{/str}}</a>
+</div>

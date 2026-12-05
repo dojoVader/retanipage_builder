@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/blocks/heading
+
+    Section heading.
+
+    Example context (json):
+    {"p": {"eyebrow": "This term", "text": "Pick up"}, "sizeclass": "rpb-h-m", "center": false}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-heading {{#center}}is-center{{/center}}">
+    {{#p.eyebrow}}<span class="rpb-eyebrow rpb-mutedc">{{p.eyebrow}}</span>{{/p.eyebrow}}
+    <h2 class="rpb-heading-text {{sizeclass}}">{{p.text}}</h2>
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

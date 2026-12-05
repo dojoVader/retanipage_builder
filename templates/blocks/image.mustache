@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/blocks/image
+
+    Image.
+
+    Example context (json):
+    {"p": {"caption": "Caption"}, "ratio": "16 / 9", "image": {"src": "", "alt": ""} }
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<figure class="rpb-figure">
+    <div class="rpb-media" style="aspect-ratio:{{ratio}}">{{> local_retanipage_builder/blocks/image_media }}</div>
+    {{#p.caption}}<figcaption class="rpb-mutedc">{{p.caption}}</figcaption>{{/p.caption}}
+</figure>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

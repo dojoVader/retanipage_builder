@@ -1,0 +1,97 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/menu
+
+    A site menu built in the Navigation tab, with optional mega menus on top items.
+    Render with \local_retanipage_builder\local\menu_manager::export_for_template($handle), for example from a theme.
+
+    Example context (json):
+    {"handle": "main", "items": [
+        {"id": 1, "label": "Home", "href": "#", "haslink": true, "haschildren": false},
+        {"id": 2, "label": "Learn", "href": "", "haslink": false, "haschildren": true, "ismega": true,
+         "mega": {"cols": 3, "heading": "Learn", "hashead": true, "columns": [{"hastitle": true, "title": "Courses",
+         "links": [{"label": "All courses", "href": "#", "haslink": true}]}], "imgenabled": true, "image": "", "ratio": "4 / 5",
+         "fit": "cover", "imgposition": "right"} }
+    ]}
+}}
+<nav class="rpb-sitemenu" aria-label="{{name}}" data-menu="{{handle}}">
+    <ul class="rpb-sitemenu-list">
+        {{#items}}
+        <li class="rpb-sitemenu-item {{#ismega}}has-mega{{/ismega}} {{#haschildren}}dropdown{{/haschildren}}">
+            {{#haschildren}}
+            <button type="button" class="rpb-sitemenu-link dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">{{label}}</button>
+            {{#ismega}}{{#mega}}
+            <div class="dropdown-menu rpb-mega rpb-mega-img-{{imgposition}}">
+                <div class="rpb-mega-main">
+                    {{#hashead}}
+                    <div class="rpb-mega-head">
+                        {{#heading}}<span class="rpb-mega-heading">{{heading}}</span>{{/heading}}
+                        {{#description}}<p class="rpb-mega-desc">{{description}}</p>{{/description}}
+                    </div>
+                    {{/hashead}}
+                    <div class="rpb-mega-cols" style="--rpb-mega-cols:{{cols}}">
+                        {{#columns}}
+                        <div class="rpb-mega-col">
+                            {{#hastitle}}<span class="rpb-mega-coltitle">{{title}}</span>{{/hastitle}}
+                            <ul>
+                                {{#links}}
+                                <li>
+                                    {{#haslink}}<a class="rpb-mega-link" href="{{href}}" {{#newtab}}target="_blank" rel="noopener"{{/newtab}}>{{/haslink}}
+                                    {{^haslink}}<span class="rpb-mega-link">{{/haslink}}
+                                        {{#thumb}}<img class="rpb-mega-thumb" src="{{thumb}}" alt="">{{/thumb}}
+                                        <span><span class="rpb-mega-label">{{label}}</span>{{#description}}<span class="rpb-mega-linkdesc">{{description}}</span>{{/description}}</span>
+                                    {{#haslink}}</a>{{/haslink}}{{^haslink}}</span>{{/haslink}}
+                                </li>
+                                {{/links}}
+                            </ul>
+                        </div>
+                        {{/columns}}
+                    </div>
+                    {{#footerlabel}}{{#footerhref}}<a class="rpb-mega-footer" href="{{footerhref}}">{{footerlabel}} →</a>{{/footerhref}}{{/footerlabel}}
+                </div>
+                {{#imgenabled}}
+                <figure class="rpb-mega-figure">
+                    <img src="{{image}}" alt="{{alt}}" style="aspect-ratio:{{ratio}};object-fit:{{fit}}" loading="lazy">
+                    {{#hascaption}}
+                    <figcaption>
+                        {{#capheading}}<strong>{{capheading}}</strong>{{/capheading}}
+                        {{#captext}}<span>{{captext}}</span>{{/captext}}
+                        {{#ctalabel}}{{#ctahref}}<a class="rpb-cbtn is-primary" href="{{ctahref}}">{{ctalabel}}</a>{{/ctahref}}{{/ctalabel}}
+                    </figcaption>
+                    {{/hascaption}}
+                </figure>
+                {{/imgenabled}}
+            </div>
+            {{/mega}}{{/ismega}}
+            {{^ismega}}
+            <ul class="dropdown-menu rpb-sitemenu-sub">
+                {{#children}}
+                <li>{{#haslink}}<a class="dropdown-item" href="{{href}}" {{#newtab}}target="_blank" rel="noopener"{{/newtab}}>{{label}}</a>{{/haslink}}{{^haslink}}<span class="dropdown-header">{{label}}</span>{{/haslink}}</li>
+                {{#children}}<li><a class="dropdown-item ps-4" href="{{href}}" {{#newtab}}target="_blank" rel="noopener"{{/newtab}}>{{label}}</a></li>{{/children}}
+                {{/children}}
+            </ul>
+            {{/ismega}}
+            {{/haschildren}}
+            {{^haschildren}}
+            {{#haslink}}<a class="rpb-sitemenu-link" href="{{href}}" {{#newtab}}target="_blank" rel="noopener"{{/newtab}}>{{label}}</a>{{/haslink}}
+            {{^haslink}}<span class="rpb-sitemenu-link">{{label}}</span>{{/haslink}}
+            {{/haschildren}}
+        </li>
+        {{/items}}
+    </ul>
+</nav>

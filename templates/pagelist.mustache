@@ -1,0 +1,121 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/pagelist
+
+    Page list and navigation screen.
+
+    Example context (json):
+    {
+        "tabs": [{"key": "pages", "label": "Pages", "count": 3, "url": "#", "selected": true}],
+        "ispages": true, "isnavigation": false, "canpages": true, "newurl": "#", "exporturl": "#", "importexport": true, "sesskey": "abc",
+        "filters": [{"value": "all", "label": "All"}]
+    }
+}}
+<div class="rpb-app rpb-list-app">
+    <div class="rpb-list-head">
+        <div class="rpb-list-titles">
+            <span class="rpb-mono rpb-muted">/local/retanipage_builder</span>
+            <h2 class="rpb-list-h1">{{#str}} pages, local_retanipage_builder {{/str}}</h2>
+            <p class="rpb-muted">{{#str}} pagesintro, local_retanipage_builder {{/str}}</p>
+        </div>
+        {{#canpages}}
+        <a href="{{newurl}}" class="rpb-btn rpb-btn-primary">{{#pix}} t/add, core {{/pix}}{{#str}} newpage, local_retanipage_builder {{/str}}</a>
+        {{/canpages}}
+    </div>
+
+    <nav class="rpb-tabs" aria-label="{{#str}} pagesections, local_retanipage_builder {{/str}}">
+        {{#tabs}}
+        <a href="{{url}}" class="rpb-tab {{#selected}}is-active{{/selected}}" {{#selected}}aria-current="page"{{/selected}}>{{label}}<span class="rpb-count">{{count}}</span></a>
+        {{/tabs}}
+    </nav>
+
+    {{#ispages}}
+    <div class="rpb-card" data-region="rpb-pagelist" data-exporturl="{{exporturl}}" data-sesskey="{{sesskey}}">
+        <div class="rpb-toolbar">
+            <label class="rpb-search">
+                <span class="sr-only">{{#str}} searchpages, local_retanipage_builder {{/str}}</span>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <input type="search" data-action="search" placeholder="{{#str}} searchplaceholder, local_retanipage_builder {{/str}}">
+            </label>
+            <div class="rpb-seg" role="group" aria-label="{{#str}} filterbystatus, local_retanipage_builder {{/str}}" data-region="filters">
+                {{#filters}}
+                <button type="button" data-action="filter" data-value="{{value}}" aria-pressed="false">{{label}} · <span data-count="{{value}}">0</span></button>
+                {{/filters}}
+            </div>
+            <span class="rpb-flex"></span>
+            <div class="rpb-seg" role="group" aria-label="{{#str}} pageview, local_retanipage_builder {{/str}}">
+                <button type="button" data-action="view" data-value="list" aria-pressed="true">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>{{#str}} viewlist, local_retanipage_builder {{/str}}
+                </button>
+                <button type="button" data-action="view" data-value="grid" aria-pressed="false">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>{{#str}} viewgrid, local_retanipage_builder {{/str}}
+                </button>
+            </div>
+            {{#importexport}}
+            <button type="button" class="rpb-btn" data-action="import">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>{{#str}} import, local_retanipage_builder {{/str}}
+            </button>
+            <div class="dropdown">
+                <button type="button" class="rpb-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"></path></svg>{{#str}} export, local_retanipage_builder {{/str}}
+                </button>
+                <div class="dropdown-menu dropdown-menu-end rpb-menu">
+                    <div class="rpb-menu-scope rpb-muted" data-region="exportscope"></div>
+                    <a class="dropdown-item" href="#" data-action="export" data-format="json"><strong>{{#str}} exportjson, local_retanipage_builder {{/str}}</strong><small>{{#str}} exportjsonhelp, local_retanipage_builder {{/str}}</small></a>
+                    <a class="dropdown-item" href="#" data-action="export" data-format="csv"><strong>{{#str}} exportcsv, local_retanipage_builder {{/str}}</strong><small>{{#str}} exportcsvhelp, local_retanipage_builder {{/str}}</small></a>
+                </div>
+            </div>
+            {{/importexport}}
+        </div>
+        <div data-region="results" aria-live="polite">
+            <div class="rpb-empty">{{#pix}} y/loading, core {{/pix}}</div>
+        </div>
+    </div>
+    {{/ispages}}
+
+    {{#isnavigation}}
+    <div class="rpb-nav" data-region="rpb-navigation">
+        <div class="rpb-nav-head">
+            <div class="rpb-nav-titles">
+                <h3>{{#str}} sitemenu, local_retanipage_builder {{/str}}</h3>
+                <p class="rpb-muted">{{#str}} sitemenuintro, local_retanipage_builder {{/str}}</p>
+            </div>
+            <label class="rpb-inline-label">{{#str}} menu, local_retanipage_builder {{/str}}
+                <select class="rpb-select" data-action="switchmenu"></select>
+            </label>
+            <button type="button" class="rpb-btn" data-action="reset">{{#str}} reset, local_retanipage_builder {{/str}}</button>
+            <button type="button" class="rpb-btn rpb-btn-primary" data-action="save">{{#str}} savemenu, local_retanipage_builder {{/str}}<span class="rpb-dot" data-region="savedot"></span></button>
+        </div>
+        <div class="rpb-nav-body">
+            <section class="rpb-card rpb-tree" aria-label="{{#str}} menutree, local_retanipage_builder {{/str}}">
+                <div class="rpb-tree-tools">
+                    <button type="button" class="rpb-btn rpb-btn-primary rpb-btn-sm" data-action="addtop">{{#str}} additem, local_retanipage_builder {{/str}}</button>
+                    <button type="button" class="rpb-btn rpb-btn-sm" data-action="addchild">{{#str}} addchild, local_retanipage_builder {{/str}}</button>
+                    <span class="rpb-flex"></span>
+                    <button type="button" class="rpb-icon-btn" data-action="moveup" title="{{#str}} moveup, local_retanipage_builder {{/str}}" aria-label="{{#str}} moveup, local_retanipage_builder {{/str}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button>
+                    <button type="button" class="rpb-icon-btn" data-action="movedown" title="{{#str}} movedown, local_retanipage_builder {{/str}}" aria-label="{{#str}} movedown, local_retanipage_builder {{/str}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+                    <button type="button" class="rpb-icon-btn" data-action="indent" title="{{#str}} indent, local_retanipage_builder {{/str}}" aria-label="{{#str}} indent, local_retanipage_builder {{/str}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M10 12h10M4 18h16M4 9l3 3-3 3"></path></svg></button>
+                    <button type="button" class="rpb-icon-btn" data-action="outdent" title="{{#str}} outdent, local_retanipage_builder {{/str}}" aria-label="{{#str}} outdent, local_retanipage_builder {{/str}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M10 12h10M4 18h16M7 9l-3 3 3 3"></path></svg></button>
+                </div>
+                <div data-region="tree" role="tree" aria-label="{{#str}} menutree, local_retanipage_builder {{/str}}"></div>
+            </section>
+            <section class="rpb-card rpb-settings" aria-label="{{#str}} itemsettings, local_retanipage_builder {{/str}}" data-region="settings"></section>
+        </div>
+    </div>
+    {{/isnavigation}}
+</div>

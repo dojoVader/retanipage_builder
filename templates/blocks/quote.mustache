@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/blocks/quote
+
+    Pull quote.
+
+    Example context (json):
+    {"p": {"text": "Learn", "cite": "Someone", "role": "Tutor"}, "center": false}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<figure class="rpb-quote {{#center}}is-center{{/center}}">
+    <blockquote class="rpb-quote-text"><p>{{p.text}}</p></blockquote>
+    {{#p.cite}}<figcaption class="rpb-quote-cite"><strong>{{p.cite}}</strong>{{#p.role}}<span class="rpb-mutedc">{{p.role}}</span>{{/p.role}}</figcaption>{{/p.cite}}
+</figure>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

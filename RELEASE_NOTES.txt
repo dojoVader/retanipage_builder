@@ -1,0 +1,33 @@
+Retani page builder for Moodle (local_retanipage_builder)
+Release notes
+====================================================================
+
+Version 1.1.0 (2026120500) - Alpha
+--------------------------------------------------------------------
+
+Requirements
+  - Moodle 5.3 (build 2026100200 or later)
+  - PHP 8.3 or later
+  - Theme Retani Studio (theme_retani_studio) 2026112404 or later
+
+New
+  - Page builder: build pages from blocks, publish them, and choose
+    who can see them.
+  - Site menu editor on the Navigation tab.
+  - Short page URLs (/pages/{slug}), behind a setting. See README.md
+    for the Apache and nginx rewrite rules.
+  - Add-on support: Retani Pro (local_retani_pro) adds blocks,
+    templates, custom CSS, revisions, import/export, audiences,
+    mega menus and multiple menus.
+
+Improved
+  - Builder: clicking outside a block shows the page settings again.
+    Clicks on the settings panel, controls and dialogs keep the block
+    selected.
+
+Fixed
+  - Pages list: the list stayed on a spinner with a "Cannot set
+    properties of null" error when import/export was turned off.
+
+Upgrading
+  - Run the Moodle upgrade, then purge caches.

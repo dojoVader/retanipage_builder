@@ -1,0 +1,33 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/blocks/listing
+
+    List.
+
+    Example context (json):
+    {"p": {"title": "Before you start"}, "items": [{"text": "One"}], "numbered": false, "checked": false}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-list-wrap">
+    {{#p.title}}<h3 class="rpb-list-title">{{p.title}}</h3>{{/p.title}}
+    {{#numbered}}<ol class="rpb-list">{{#items}}<li>{{text}}</li>{{/items}}</ol>{{/numbered}}
+    {{^numbered}}<ul class="rpb-list {{#checked}}is-check{{/checked}}">{{#items}}<li>{{text}}</li>{{/items}}</ul>{{/numbered}}
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

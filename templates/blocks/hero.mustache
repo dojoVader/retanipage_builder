@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/blocks/hero
+
+    Hero banner.
+
+    Example context (json):
+    {"p": {"eyebrow": "Retani", "title": "Learn", "sub": "Courses", "cta": "Browse"}, "ctahref": "#", "hasimage": true, "image": {"src": "", "alt": ""} }
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-hero {{^hasimage}}no-image{{/hasimage}}">
+    <div class="rpb-hero-text">
+        {{#p.eyebrow}}<span class="rpb-eyebrow rpb-accent">{{p.eyebrow}}</span>{{/p.eyebrow}}
+        <h2 class="rpb-hero-title">{{p.title}}</h2>
+        {{#p.sub}}<p class="rpb-hero-sub">{{p.sub}}</p>{{/p.sub}}
+        {{#p.cta}}{{#ctahref}}<a class="rpb-cta" href="{{ctahref}}">{{p.cta}}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>{{/ctahref}}{{^ctahref}}<span class="rpb-cta">{{p.cta}}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>{{/ctahref}}{{/p.cta}}
+    </div>
+    {{#hasimage}}
+    <div class="rpb-media rpb-ratio-43">{{> local_retanipage_builder/blocks/image_media }}</div>
+    {{/hasimage}}
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}

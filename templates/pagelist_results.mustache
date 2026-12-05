@@ -1,0 +1,112 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/pagelist_results
+
+    Rows (list or grid), empty state and paging of the page list.
+
+    Example context (json):
+    {
+        "islist": true, "isgrid": false, "isempty": false, "query": "",
+        "rows": [{"id": 1, "title": "Welcome", "slug": "welcome", "statuslabel": "Published", "ispublished": true,
+            "visibleto": "Everyone", "author": "Admin User", "initials": "AU", "modifiedago": "2 hours",
+            "art": "", "editurl": "#", "viewurl": "#"}],
+        "rangelabel": "Showing 1–1 of 1 pages", "perpage": [{"value": 8, "selected": true}],
+        "pager": [{"isnum": true, "label": 1, "page": 0, "current": true}], "prevoff": true, "nextoff": true, "prev": 0, "next": 0
+    }
+}}
+{{#islist}}
+<div class="rpb-table-wrap">
+    <table class="rpb-table">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}} colpage, local_retanipage_builder {{/str}}</th>
+                <th scope="col">{{#str}} colstatus, local_retanipage_builder {{/str}}</th>
+                <th scope="col">{{#str}} colvisibleto, local_retanipage_builder {{/str}}</th>
+                <th scope="col">{{#str}} colauthor, local_retanipage_builder {{/str}}</th>
+                <th scope="col">{{#str}} colmodified, local_retanipage_builder {{/str}}</th>
+                <th scope="col" class="rpb-right">{{#str}} colactions, local_retanipage_builder {{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {{#rows}}
+            <tr>
+                <td>
+                    <div class="rpb-pagecell">
+                        <span class="rpb-fileicon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5"></path></svg></span>
+                        <div class="rpb-min0">
+                            <a href="{{editurl}}" class="rpb-link rpb-ellipsis">{{title}}</a>
+                            <a href="{{viewurl}}" class="rpb-mono rpb-muted rpb-ellipsis rpb-slug">/{{slug}}</a>
+                        </div>
+                    </div>
+                </td>
+                <td>{{> local_retanipage_builder/status_badge }}</td>
+                <td>{{visibleto}}</td>
+                <td><span class="rpb-author"><span class="rpb-avatar" aria-hidden="true">{{initials}}</span><span class="rpb-ellipsis">{{author}}</span></span></td>
+                <td class="rpb-muted rpb-nowrap" title="{{modified}}">{{#str}} timeago, local_retanipage_builder, {{modifiedago}} {{/str}}</td>
+                <td>{{> local_retanipage_builder/row_actions }}</td>
+            </tr>
+        {{/rows}}
+        </tbody>
+    </table>
+</div>
+{{/islist}}
+{{#isgrid}}
+<div class="rpb-grid-cards">
+    {{#rows}}
+    <article class="rpb-pagecard">
+        <div class="rpb-pagecard-art">
+            <img src="{{art}}" alt="" draggable="false">
+            {{> local_retanipage_builder/status_badge }}
+        </div>
+        <div class="rpb-pagecard-body">
+            <a href="{{editurl}}" class="rpb-link rpb-ellipsis rpb-strong">{{title}}</a>
+            <a href="{{viewurl}}" class="rpb-mono rpb-muted rpb-ellipsis rpb-slug">/{{slug}}</a>
+            <span class="rpb-author"><span class="rpb-avatar" aria-hidden="true">{{initials}}</span><span class="rpb-ellipsis">{{author}}</span></span>
+            <span class="rpb-pagecard-meta rpb-muted"><span>{{visibleto}}</span><span title="{{modified}}">{{#str}} timeago, local_retanipage_builder, {{modifiedago}} {{/str}}</span></span>
+        </div>
+        <div class="rpb-pagecard-foot">
+            <a href="{{editurl}}" class="rpb-btn rpb-btn-primary rpb-btn-sm rpb-flex">{{#str}} edit {{/str}}</a>
+            {{> local_retanipage_builder/row_actions }}
+        </div>
+    </article>
+    {{/rows}}
+</div>
+{{/isgrid}}
+{{#isempty}}
+<div class="rpb-empty">
+    <strong>{{#str}} nopagesfound, local_retanipage_builder {{/str}}</strong>
+    <span class="rpb-muted">{{#query}}{{#str}} nopagesmatch, local_retanipage_builder, {{query}} {{/str}}{{/query}}{{^query}}{{#str}} nopagesyet, local_retanipage_builder {{/str}}{{/query}}</span>
+    <button type="button" class="rpb-btn" data-action="clearfilters">{{#str}} clearfilters, local_retanipage_builder {{/str}}</button>
+</div>
+{{/isempty}}
+<div class="rpb-list-foot">
+    <span role="status" class="rpb-muted rpb-flex">{{rangelabel}}</span>
+    <label class="rpb-inline-label">{{#str}} rowsperpage, local_retanipage_builder {{/str}}
+        <select class="rpb-select" data-action="perpage">
+            {{#perpage}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{value}}</option>{{/perpage}}
+        </select>
+    </label>
+    <nav class="rpb-pager" aria-label="{{#str}} pagination, local_retanipage_builder {{/str}}">
+        <button type="button" class="rpb-icon-btn" data-action="goto" data-page="{{prev}}" {{#prevoff}}disabled{{/prevoff}} aria-label="{{#str}} previouspage {{/str}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+        {{#pager}}
+            {{#isgap}}<span class="rpb-gap" aria-hidden="true">…</span>{{/isgap}}
+            {{#isnum}}<button type="button" class="rpb-pagenum {{#current}}is-active{{/current}}" data-action="goto" data-page="{{page}}" {{#current}}aria-current="page"{{/current}}>{{label}}</button>{{/isnum}}
+        {{/pager}}
+        <button type="button" class="rpb-icon-btn" data-action="goto" data-page="{{next}}" {{#nextoff}}disabled{{/nextoff}} aria-label="{{#str}} nextpage {{/str}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </nav>
+</div>

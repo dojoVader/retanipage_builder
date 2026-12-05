@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_retanipage_builder/blocks/divider
+
+    Horizontal rule.
+
+    Example context (json):
+    {"p": {"label": "Or"}, "rule": "border-top:1px solid currentColor"}
+}}
+{{< local_retanipage_builder/blocks/block }}
+{{$content}}
+<div class="rpb-divider {{#p.label}}has-label{{/p.label}}" role="separator">
+    <span class="rpb-divider-line" style="{{rule}}"></span>
+    {{#p.label}}<span class="rpb-divider-label rpb-mutedc">{{p.label}}</span><span class="rpb-divider-line" style="{{rule}}"></span>{{/p.label}}
+</div>
+{{/content}}
+{{/ local_retanipage_builder/blocks/block }}
